@@ -148,7 +148,21 @@ func main() {
 		}
 	}
 
-	fmt.Println("\n=== 5. Create with MaxPodsPerNode=220 (expect 220 in request and response) ===")
+	fmt.Println("\n=== 5. Create with MaxPodsPerNode=110 (explicit, expect 110 in request and response) ===")
+	c110, _, err := client.Kubernetes.Create(ctx, &godo.KubernetesClusterCreateRequest{
+		Name: "godo-smoke-110", RegionSlug: *region, VersionSlug: *version,
+		MaxPodsPerNode: 110, NodePools: pool,
+	})
+	if err != nil {
+		fmt.Printf("RESULT err: %v\n", err)
+	} else {
+		fmt.Printf("PARSED: id=%s MaxPodsPerNode=%d\n", c110.ID, c110.MaxPodsPerNode)
+		if _, err := client.Kubernetes.Delete(ctx, c110.ID); err != nil {
+			fmt.Printf("cleanup delete %s err: %v\n", c110.ID, err)
+		}
+	}
+
+	fmt.Println("\n=== 6. Create with MaxPodsPerNode=220 (expect 220 in request and response) ===")
 	c220, _, err := client.Kubernetes.Create(ctx, &godo.KubernetesClusterCreateRequest{
 		Name: "godo-smoke-220", RegionSlug: *region, VersionSlug: *version,
 		MaxPodsPerNode: 220, NodePools: pool,
@@ -159,6 +173,20 @@ func main() {
 		fmt.Printf("PARSED: id=%s MaxPodsPerNode=%d\n", c220.ID, c220.MaxPodsPerNode)
 		if _, err := client.Kubernetes.Delete(ctx, c220.ID); err != nil {
 			fmt.Printf("cleanup delete %s err: %v\n", c220.ID, err)
+		}
+	}
+
+	fmt.Println("\n=== 7. Create with MaxPodsPerNode=450 (expect 450 in request and response) ===")
+	c450, _, err := client.Kubernetes.Create(ctx, &godo.KubernetesClusterCreateRequest{
+		Name: "godo-smoke-450", RegionSlug: *region, VersionSlug: *version,
+		MaxPodsPerNode: 450, NodePools: pool,
+	})
+	if err != nil {
+		fmt.Printf("RESULT err: %v\n", err)
+	} else {
+		fmt.Printf("PARSED: id=%s MaxPodsPerNode=%d\n", c450.ID, c450.MaxPodsPerNode)
+		if _, err := client.Kubernetes.Delete(ctx, c450.ID); err != nil {
+			fmt.Printf("cleanup delete %s err: %v\n", c450.ID, err)
 		}
 	}
 }

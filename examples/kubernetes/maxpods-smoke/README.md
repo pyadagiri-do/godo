@@ -29,7 +29,9 @@ Flags: `-region` (default `sgp1`), `-version` (default `1.36.5-do.3`).
 | 2 | Create with `max_pods_per_node: 200` | 422, value not allowed. Nothing created |
 | 3 | Create with `max_pods_per_node: 220` on `1.34.12-do.2` | 422, version not supported. Nothing created |
 | 4 | Create with the field omitted (`-mode=create`) | No `max_pods_per_node` in the request body (`omitempty`). Response shows 110 |
-| 5 | Create with `max_pods_per_node: 220` (`-mode=create`) | Request and response both show 220 |
+| 5 | Create with `max_pods_per_node: 110` (`-mode=create`) | Request and response both show 110 |
+| 6 | Create with `max_pods_per_node: 220` (`-mode=create`) | Request and response both show 220 |
+| 7 | Create with `max_pods_per_node: 450` (`-mode=create`) | Request and response both show 450 |
 
 `-mode=create` creates real clusters and deletes them at the end. It costs
 money while they exist, so use `-region` and a version you're happy to test on.
